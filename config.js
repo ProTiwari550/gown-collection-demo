@@ -1,0 +1,7 @@
+window.GOWN_CONFIG = {
+  SUPABASE_URL: 'PASTE_PROJECT_URL',
+  SUPABASE_KEY: 'PASTE_PUBLISHABLE_KEY',
+  EVENT: 'DEMO',
+  EVENT_NAME: 'Demo Institute · Graduation 2026',
+  CAMPUS: 'Sydney'
+};
