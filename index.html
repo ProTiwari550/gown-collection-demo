@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#192845">
+<title>Gown Collection · Graduation Photography</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Sign in -->
+<main class="login" id="login">
+  <section class="login-art">
+    <img src="logo-white.png" alt="Graduation Photography">
+    <h2>Gown collection &amp; returns</h2>
+    <p id="loginEvent">Staff portal for graduation day regalia hire.</p>
+  </section>
+  <section class="login-form">
+    <div class="box">
+      <h1>Staff sign in</h1>
+      <div class="sub">Use the login your manager set up for you.</div>
+      <form id="loginForm" class="field">
+        <label for="lEmail">Email</label>
+        <input id="lEmail" type="email" autocomplete="username" required>
+        <label for="lPass">Password</label>
+        <input id="lPass" type="password" autocomplete="current-password" required>
+        <button class="btn big" type="submit" style="margin-top:20px">Sign in</button>
+      </form>
+      <div class="err" id="loginErr" role="alert"></div>
+    </div>
+  </section>
+</main>
+
+<!-- App -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <div class="brand">
+        <div class="brand-l">
+          <img src="logo-white.png" alt="Graduation Photography">
+          <div><div class="t">Gown Collection</div><div class="e" id="eventName"></div></div>
+        </div>
+        <div class="brand-r">
+          <span class="sync" id="sync"><span class="dot"></span><span id="syncTxt">Connecting…</span></span>
+          <span class="me" id="meTxt"></span>
+          <button class="btn" id="outBtn" type="button">Sign out</button>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Sections">
+        <button class="tab on" type="button" data-tab="desk">Collection desk</button>
+        <button class="tab" type="button" data-tab="stock">Stock &amp; sizes <span class="n" id="nShort" hidden></span></button>
+        <button class="tab" type="button" data-tab="calls">Follow-up calls <span class="n" id="nOut"></span></button>
+        <button class="tab" type="button" data-tab="att">Attendance</button>
+        <button class="tab" type="button" data-tab="log">Activity</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="warn" id="warn" hidden></div>
+
+    <!-- Collection desk -->
+    <section id="v-desk">
+      <div class="head">
+        <div><h2>Collection desk</h2></div>
+        <div class="acts">
+          <button class="btn" id="addBtn" type="button">+ Add walk-in</button>
+          <button class="btn" type="button" data-export="desk">Export CSV</button>
+        </div>
+      </div>
+      <div class="stats" id="stats">
+        <button class="stat" data-f="all" type="button"><b id="sExp">0</b><span>Attending</span></button>
+        <button class="stat c" data-f="none" type="button"><b id="sTodo">0</b><span>Yet to collect</span></button>
+        <button class="stat" data-f="collected" type="button"><b id="sColl">0</b><span>Have collected</span></button>
+        <button class="stat o" data-f="out" type="button"><b id="sOut">0</b><span>Yet to return</span></button>
+        <button class="stat r" data-f="ret" type="button"><b id="sRet">0</b><span>Returned</span></button>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="bRet" style="background:var(--teal)"></i><i id="bOut" style="background:#d9902a"></i></div>
+      <div class="search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search name or student ID" autocomplete="off" aria-label="Search by name or student ID">
+      </div>
+      <div class="hint">Enter opens the top match · / jumps back to search</div>
+      <div class="chips" id="courseChips"></div>
+      <div class="desk">
+        <div class="list" id="list" role="listbox" aria-label="Students"></div>
+        <aside class="card" id="card" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- Stock -->
+    <section id="v-stock" hidden>
+      <div class="head">
+        <div><h2>Stock &amp; sizes</h2></div>
+        <div class="acts"><button class="btn" type="button" data-export="stock">Export CSV</button></div>
+      </div>
+      <div class="stats" id="stockStats"></div>
+      <div class="stockgrid" id="stockGrid"></div>
+    </section>
+
+    <!-- Follow-up calls -->
+    <section id="v-calls" hidden>
+      <div class="head">
+        <div><h2>Follow-up calls</h2></div>
+        <div class="acts">
+          <button class="btn" id="copyCalls" type="button">Copy names &amp; numbers</button>
+          <button class="btn" type="button" data-export="calls">Export CSV</button>
+        </div>
+      </div>
+      <div class="stats" id="callStats"></div>
+      <div class="tools">
+        <div class="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="qCalls" type="search" placeholder="Search name, ID or phone" autocomplete="off" aria-label="Search calls">
+        </div>
+      </div>
+      <div class="chips" id="callChips"></div>
+      <div class="rows" id="callList"></div>
+    </section>
+
+    <!-- Attendance -->
+    <section id="v-att" hidden>
+      <div class="head">
+        <div><h2>Attendance</h2></div>
+        <div class="acts"><button class="btn" type="button" data-export="att">Export CSV</button></div>
+      </div>
+      <div class="stats" id="attStats"></div>
+      <div class="tools">
+        <div class="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="qAtt" type="search" placeholder="Search name or student ID" autocomplete="off" aria-label="Search attendance">
+        </div>
+      </div>
+      <div class="chips" id="attChips"></div>
+      <div class="rows" id="attList"></div>
+    </section>
+
+    <!-- Activity -->
+    <section id="v-log" hidden>
+      <div class="head">
+        <div><h2>Activity</h2></div>
+        <div class="acts"><button class="btn" type="button" data-export="log">Export CSV</button></div>
+      </div>
+      <div class="tools">
+        <div class="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="qLog" type="search" placeholder="Search name, ID, staff or action" autocomplete="off" aria-label="Search activity">
+        </div>
+      </div>
+      <div class="rows" id="logList"></div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="undoBtn" type="button">Undo</button></div>
+
+<!-- Walk-in -->
+<dialog id="addDlg">
+  <form id="addForm" class="field">
+    <h3>Add a walk-in</h3>
+    <div class="grid2">
+      <div><label for="aN">Full name *</label><input id="aN" required></div>
+      <div><label for="aI">Student ID *</label><input id="aI" required></div>
+      <div><label for="aE">Email</label><input id="aE" type="email"></div>
+      <div><label for="aP">Phone</label><input id="aP" inputmode="tel"></div>
+    </div>
+    <label for="aC">Course *</label><select id="aC" required></select>
+    <div class="grid2">
+      <div><label for="aT">Gown *</label><select id="aT"><option>Bachelor</option><option>Master</option></select></div>
+      <div><label for="aG">Gown size *</label><select id="aG"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+    </div>
+    <label for="aM">Trencher size *</label><select id="aM"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select>
+    <div class="err" id="addErr"></div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn primary" type="submit">Add graduate</button>
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
