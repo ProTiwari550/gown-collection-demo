@@ -6,11 +6,11 @@ const EVENT = CFG.EVENT || 'DEMO';
 const GOWN_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 const TRENCHER_SIZES = ['S', 'M', 'L', 'XL'];
 const TRENCHER_CM = { S: '52cm or under', M: '53–55cm', L: '56–58cm', XL: '59cm or above' };
-const GOWN_IMG = { Bachelor: 'img/gown-bachelor.jpg', Master: 'img/gown-master.jpg' };
+const GOWN_IMG = { Bachelor: 'gown-bachelor.jpg', Master: 'gown-master.jpg' };
 const HOODS = [
-  { course: 'Bachelor of Business', name: 'Pillar box red', img: 'img/hood-red.jpg', dot: '#d2122e' },
-  { course: 'Bachelor of Information Technology', name: 'Royal blue', img: 'img/hood-blue.jpg', dot: '#1c6fd6' },
-  { course: 'Master of Information Technology', name: 'Red with blue trim', img: 'img/hood-red-blue.jpg', dot: 'linear-gradient(90deg,#d2122e 50%,#1c6fd6 50%)' }
+  { course: 'Bachelor of Business', name: 'Pillar box red', img: 'hood-red.jpg', dot: '#d2122e' },
+  { course: 'Bachelor of Information Technology', name: 'Royal blue', img: 'hood-blue.jpg', dot: '#1c6fd6' },
+  { course: 'Master of Information Technology', name: 'Red with blue trim', img: 'hood-red-blue.jpg', dot: 'linear-gradient(90deg,#d2122e 50%,#1c6fd6 50%)' }
 ];
 const CALL = {
   not_called: 'Not called yet',
@@ -245,7 +245,7 @@ function renderCard() {
   const card = $('card'), s = selected && students[selected];
   if (!s) {
     card.classList.remove('open');
-    card.innerHTML = '<div class="placeholder"><img src="img/logo.png" alt="">Search for a graduate and pick them from the list to see their regalia.</div>';
+    card.innerHTML = '<div class="placeholder"><img src="logo.png" alt="">Search for a graduate and pick them from the list to see their regalia.</div>';
     return;
   }
   const h = hoodOf(s.course), by = s.updated_by ? ` · by ${who(s.updated_by)}` : '';
@@ -270,8 +270,8 @@ function renderCard() {
     <div class="minor">${minor}</div>
     <div class="regalia">
       <div class="reg"><img src="${GOWN_IMG[s.gown_type] || GOWN_IMG.Bachelor}" alt="${esc(s.gown_type)} gown"><span>${esc(s.gown_type)} gown</span><b>${esc(s.gown_size)}</b></div>
-      <div class="reg"><img src="img/trencher.jpg" alt="Trencher"><span>Trencher</span><b>${esc(s.trencher)}</b><small>${esc(TRENCHER_CM[s.trencher] || '')}</small></div>
-      <div class="reg">${h ? `<img src="${h.img}" alt="${esc(h.name)} hood">` : '<img src="img/logo.png" alt="">'}<span>Hood</span><b class="sm">${h ? esc(h.name) : 'Not listed'}</b></div>
+      <div class="reg"><img src="trencher.jpg" alt="Trencher"><span>Trencher</span><b>${esc(s.trencher)}</b><small>${esc(TRENCHER_CM[s.trencher] || '')}</small></div>
+      <div class="reg">${h ? `<img src="${h.img}" alt="${esc(h.name)} hood">` : '<img src="logo.png" alt="">'}<span>Hood</span><b class="sm">${h ? esc(h.name) : 'Not listed'}</b></div>
     </div>
     <dl class="kv">
       <dt>Course</dt><dd>${esc(s.course)}</dd>
@@ -317,10 +317,10 @@ function stockRows(item) {
   });
 }
 const STOCK_GROUPS = [
-  { item: 'bachelor', title: 'Bachelor gowns', img: 'img/gown-bachelor.jpg' },
-  { item: 'master', title: 'Master gowns', img: 'img/gown-master.jpg' },
-  { item: 'trencher', title: 'Trenchers', img: 'img/trencher.jpg' },
-  { item: 'hood', title: 'Hoods', img: 'img/hood-red-blue.jpg' }
+  { item: 'bachelor', title: 'Bachelor gowns', img: 'gown-bachelor.jpg' },
+  { item: 'master', title: 'Master gowns', img: 'gown-master.jpg' },
+  { item: 'trencher', title: 'Trenchers', img: 'trencher.jpg' },
+  { item: 'hood', title: 'Hoods', img: 'hood-red-blue.jpg' }
 ];
 function balTag(b) { return b < 0 ? `<span class="bal short">Short ${-b}</span>` : b > 0 ? `<span class="bal spare">Spare ${b}</span>` : '<span class="bal even">Exact</span>'; }
 function shortCount() { return STOCK_GROUPS.reduce((n, g) => n + stockRows(g.item).filter(r => r.needed && r.bal < 0).length, 0); }
