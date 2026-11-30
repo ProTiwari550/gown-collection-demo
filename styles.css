@@ -135,12 +135,12 @@ a { color: var(--blue); }
 .empty { padding: 28px 16px; color: var(--mute); text-align: center; }
 mark { background: #fde9b8; color: inherit; border-radius: 3px; }
 
-.card { position: sticky; top: 132px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+.card { position: sticky; top: 132px; max-height: calc(100vh - 148px); overflow-y: auto; overscroll-behavior: contain; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
 .card h3 { font-family: var(--serif); font-size: 32px; font-weight: 700; line-height: 1.05; margin: 0; }
-.card .sid { color: var(--mute); font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 2px; }
+.card .sid { color: var(--mute); font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 2px 0 14px; }
 .tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #eceff3; color: var(--mute); }
 .tag.away { background: var(--red-bg); color: var(--red); }
-.regalia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+.regalia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 16px; }
 .reg { background: var(--sky); border-radius: 12px; padding: 8px; text-align: center; }
 .reg img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 9px; display: block; }
 .reg span { display: block; font-size: 12px; color: var(--mute); font-weight: 600; margin-top: 6px; }
@@ -218,7 +218,7 @@ dialog h3 { font-family: var(--serif); font-size: 28px; margin: 0 0 4px; }
 }
 @media (max-width: 900px) {
   .desk { grid-template-columns: minmax(0, 1fr); }
-  .card { position: fixed; inset: auto 0 0 0; max-height: 90vh; overflow: auto; border-radius: 20px 20px 0 0; z-index: 30; transform: translateY(105%); transition: transform .25s; box-shadow: 0 -12px 40px rgba(15, 26, 48, .3); padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  .card { position: fixed; inset: auto 0 0 0; top: auto; max-height: 90vh; overflow: auto; border-radius: 20px 20px 0 0; z-index: 30; transform: translateY(105%); transition: transform .25s; box-shadow: 0 -12px 40px rgba(15, 26, 48, .3); padding-bottom: max(20px, env(safe-area-inset-bottom)); }
   .card.open { transform: none; }
   .close { display: inline-flex; float: right; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -243,5 +243,32 @@ dialog h3 { font-family: var(--serif); font-size: 28px; margin: 0 0 4px; }
   .grid2, .inline { grid-template-columns: minmax(0, 1fr); }
   .regalia { gap: 6px; }
   .reg b { font-size: 22px; }
+}
+/* Desktop desk: page stays put, list and card scroll independently */
+@media (min-width: 901px) {
+  body.desk-mode { height: 100vh; overflow: hidden; }
+  body.desk-mode #app { height: 100vh; display: flex; flex-direction: column; }
+  body.desk-mode .top { flex: none; }
+  body.desk-mode .wrap { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; padding-top: 16px; padding-bottom: 16px; }
+  body.desk-mode #v-desk { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  body.desk-mode #v-desk .head { margin-bottom: 10px; }
+  body.desk-mode #v-desk .head h2 { font-size: 28px; }
+  body.desk-mode #stats .stat { padding: 8px 12px; display: flex; align-items: baseline; gap: 8px; }
+  body.desk-mode #stats .stat b { display: inline; font-size: 28px; }
+  body.desk-mode .bar { margin: 8px 0 12px; }
+  body.desk-mode .search input { min-height: 50px; }
+  body.desk-mode .hint { margin: 4px 2px 8px; }
+  body.desk-mode .chips { margin-bottom: 10px; }
+  body.desk-mode .desk { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  body.desk-mode .list { overflow-y: auto; overscroll-behavior: contain; }
+  body.desk-mode .card { position: static; max-height: none; height: 100%; overflow-y: auto; }
+}
+@media (min-width: 901px) and (max-height: 780px) {
+  body.desk-mode .hint, body.desk-mode .bar { display: none; }
+  body.desk-mode #stats { margin-bottom: 10px; }
+  body.desk-mode #v-desk .head { margin-bottom: 8px; }
+  body.desk-mode #v-desk .head h2 { font-size: 24px; }
+  body.desk-mode .wrap { padding-top: 12px; padding-bottom: 12px; }
+  body.desk-mode .row { padding-block: 9px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
